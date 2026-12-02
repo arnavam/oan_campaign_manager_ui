@@ -1,3 +1,4 @@
+{{- $_ := required "global.baseDomain is required" .Values.global.baseDomain }}
 {{- $_ := required "env.PUBLIC_URL is required" .Values.env.PUBLIC_URL }}
 {{- $_ := required "env.IAM_URL is required" .Values.env.IAM_URL }}
 {{- $_ := required "env.CAMPAIGNS_SITE_NAME is required" .Values.env.CAMPAIGNS_SITE_NAME }}
@@ -37,7 +38,7 @@ spec:
         {{- range $name, $value := .Values.env }}
         {{- if $value }}
         - name: {{ $name }}
-          value: {{ $value | quote }}
+          value: {{ tpl ($value | toString) $ | quote }}
         {{- end }}
         {{- end }}
         securityContext:

@@ -11,7 +11,7 @@ spec:
   - name: portal
     match:
       hosts:
-      - {{ required "apisixRoute.host is required" .Values.apisixRoute.host | quote }}
+      - {{ tpl (required "apisixRoute.host is required" .Values.apisixRoute.host) $ | quote }}
       paths:
       - /*
     backends:

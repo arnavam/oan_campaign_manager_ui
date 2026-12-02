@@ -146,7 +146,11 @@ pipeline {
       steps {
         sh '''#!/usr/bin/env bash
           set -euo pipefail
-          url=$(grep -E '^[[:space:]]*PUBLIC_URL:' "helm/environments/${DEPLOY_ENV}/oan-campaigns-ui.yaml" | awk '{print $2}' | tr -d '"'\''')
+          base_domain=$(grep -E '^[[:space:]]*baseDomain:' "helm/environments/${DEPLOY_ENV}/oan-campaigns-ui.yaml" | awk '{print $2}' | tr -d '"'\''' || true)
+          url=$(grep -E '^[[:space:]]*PUBLIC_URL:' "helm/environments/${DEPLOY_ENV}/oan-campaigns-ui.yaml" | awk '{print $2}' | tr -d '"'\''' || true)
+          if [[ -z "${url}" && -n "${base_domain}" ]]; then
+            url="https://campaigns.${base_domain}"
+          fi
           if [[ -z "${url}" || "${url}" == *".example.invalid"* ]]; then
             echo "Skipping HTTP verify: PUBLIC_URL is placeholder (${url:-empty})"
             exit 0

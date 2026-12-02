@@ -1,18 +1,9 @@
 # Values for the oan-campaigns-ui chart in the dev environment (release `campaigns`,
 # namespace `campaigns`, next to the backend).
+# All portal, IAM, backend site, cookie domain and APISIX host URLs derive from global.baseDomain.
+
+global:
+  baseDomain: development.oanstaging.com
 
 image:
   repository: 379220350808.dkr.ecr.ap-south-1.amazonaws.com/eoan/oan-campaigns/campaigns-ui
-
-env:
-  # Backend site name (frappe.jobs.createSite.siteName of oan-campaigns-service).
-  CAMPAIGNS_SITE_NAME: campaigns-service.development.oanstaging.com
-  # This portal's public origin, the registry IAM and its cookie domain.
-  PUBLIC_URL: https://campaigns.development.oanstaging.com
-  IAM_URL: https://staff-iam.development.oanstaging.com
-  COOKIE_DOMAIN: development.oanstaging.com
-  STAFF_PORTAL_URL: https://staff-portal.development.oanstaging.com
-
-apisixRoute:
-  # The portal's public host (the host of PUBLIC_URL).
-  host: campaigns.development.oanstaging.com

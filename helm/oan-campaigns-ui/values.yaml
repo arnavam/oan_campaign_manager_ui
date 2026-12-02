@@ -1,6 +1,10 @@
 # Defaults for the Campaign Manager portal. Per-environment values live in
 # helm/environments/<env>/oan-campaigns-ui.yaml. Set at install: image.tag (ci/deploy-helm.sh).
 
+global:
+  # Domain of the environment (e.g. development.oanstaging.com, qa.oanstaging.com).
+  baseDomain: ""
+
 image:
   # Set per environment: the registry repository the Jenkinsfile pushes to.
   repository: ""
@@ -16,17 +20,17 @@ env:
   # Cluster-internal address of the OAN Campaigns site (the frappe gunicorn Service), without /api.
   CAMPAIGNS_API_URL: http://campaigns-frappe-gunicorn.campaigns.svc.cluster.local:8000
   # The Frappe site name (it differs from the Service host above).
-  CAMPAIGNS_SITE_NAME: ""
+  CAMPAIGNS_SITE_NAME: "campaigns-service.{{ .Values.global.baseDomain }}"
   # Public origin of this portal.
-  PUBLIC_URL: ""
+  PUBLIC_URL: "https://campaigns.{{ .Values.global.baseDomain }}"
   # The registry IAM (staff portal API).
-  IAM_URL: ""
+  IAM_URL: "https://staff-iam.{{ .Values.global.baseDomain }}"
   LOGIN_PROVIDER_ID: ""
   CAMPAIGNS_CLIENT_ID: oan-campaigns-ui
-  COOKIE_DOMAIN: ""
+  COOKIE_DOMAIN: "{{ .Values.global.baseDomain }}"
   OIDC_LOGOUT_URL: ""
   OIDC_CLIENT_ID: ""
-  STAFF_PORTAL_URL: ""
+  STAFF_PORTAL_URL: "https://staff-portal.{{ .Values.global.baseDomain }}"
   DEFAULT_LOCALE: am
   SESSION_CACHE_SECONDS: "60"
 
@@ -45,4 +49,4 @@ resources:
 apisixRoute:
   enabled: true
   ingressClassName: apisix
-  host: ""
+  host: "campaigns.{{ .Values.global.baseDomain }}"
